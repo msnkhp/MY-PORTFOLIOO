@@ -1,0 +1,10 @@
+{
+  "name": "sohail-nasir-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sohail Nasir — FinTech & AI Builder portfolio",
+  "scripts": {
+    "start": "npx --yes serve . -p 3000",
+    "dev": "npm run start"
+  }
+}

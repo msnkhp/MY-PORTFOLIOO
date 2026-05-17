@@ -1,0 +1,142 @@
+def build_track_cards():
+    items = [
+        ("PropToken", "move1", "Tokenized real estate"),
+        ("FinSight AI", "move2", "LLM document intelligence"),
+        ("PayFlow", "move3", "Payments analytics"),
+        ("ChainAudit", "move4", "Smart contract tooling"),
+        ("RiskPulse", "move5", "Credit scoring ML"),
+        ("Investor Hub", "cert2", "Cap table UX"),
+    ]
+    out = []
+    for title, key, desc in items * 2:
+        out.append(
+            f'<div class="track-card"><img src="{IMG[key]}" alt="{title}">'
+            f'<div class="tc-body"><h4>{title}</h4><p>{desc}</p></div></div>'
+        )
+    return "".join(out).replace('<div class="track-card">', '<div class="track-card">')
+
+
+def build_body():
+    parts = []
+    p = parts.append
+
+    p('<div class="loader" id="loader"><div class="loader-ring"></div><p class="loader-text">Loading brilliance</p></div>')
+    p('<div class="scroll-progress" id="scrollProgress"></div>')
+
+    p('<nav id="navbar">')
+    p('  <a href="#hero" class="logo">Sohail <em>Nasir</em></a>')
+    p('  <ul class="nav-links">')
+    for href, label in [("#hero","Home"),("#about","About"),("#services","Services"),("#experience","Experience"),("#skills","Skills"),("#projects","Projects"),("#certifications","Certs"),("#achievements","Awards"),("#contact","Contact")]:
+        p(f'    <li><a href="{href}">{label}</a></li>')
+    p('  </ul>')
+    p('  <div class="nav-end">')
+    p(f'    <a href="{RESUME}" class="btn-nav-resume" download>Resume</a>')
+    p('    <button class="btn-nav-cta" type="button" onclick="document.getElementById(\'contact\').scrollIntoView({behavior:\'smooth\'})">Let\'s Talk</button>')
+    p('    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">&#9776;</button>')
+    p('  </div></nav>')
+
+    p('<div class="mobile-menu" id="mobileMenu">')
+    p(f'  <a href="{RESUME}" download>Download Resume</a>')
+    for href, label in [("#hero","Home"),("#about","About"),("#services","Services"),("#experience","Experience"),("#skills","Skills"),("#projects","Projects"),("#certifications","Certs"),("#achievements","Awards"),("#contact","Contact")]:
+        p(f'  <a href="{href}">{label}</a>')
+    p('</div>')
+
+    p('<section id="hero">')
+    p('  <div class="hero-bg"></div><div class="hero-grid"></div>')
+    p('  <div class="wrap hero-inner">')
+    p('    <div>')
+    p('      <div class="hero-badge">Available for opportunities</div>')
+    p('      <p class="hero-role">Founder @ PropToken &middot; Software Engineer @ Turing</p>')
+    p('      <h1 class="motto">Where <span class="gold">Intelligence</span><br>Meets Finance.</h1>')
+    p('      <p class="motto-tagline"><em>Engineering the future where AI, blockchain, and bold product vision reshape how capital moves.</em></p>')
+    p('      <p class="hero-bio">FinTech &amp; AI builder shipping intelligent financial systems. BS FinTech @ FAST-NUCES.</p>')
+    p('      <div class="hero-actions">')
+    p('        <a href="#projects" class="btn-primary">Explore My Work</a>')
+    p(f'        <a href="{RESUME}" class="btn-ghost" download>Download Resume</a>')
+    p('        <a href="mailto:msnkhp@gmail.com" class="btn-ghost">Email Me</a>')
+    p('      </div>')
+    p('      <div class="hero-stats">')
+    p('        <div><div class="stat-num" data-count="10" data-suffix="+">0</div><div class="stat-label">Certifications</div></div>')
+    p('        <div><div class="stat-num" data-count="5" data-suffix="+">0</div><div class="stat-label">Projects</div></div>')
+    p('        <div><div class="stat-num" data-count="6">0</div><div class="stat-label">Experiences</div></div>')
+    p('      </div>')
+    p('    </div>')
+    p('    <div class="hero-stage">')
+    p('      <div class="stage-glow"></div>')
+    p('      <div class="hero-portrait-hub">')
+    p(f'        <img src="{IMG["hero_profile"]}" alt="Sohail Nasir" width="190" height="190" loading="eager">')
+    p('      </div>')
+    floats = [("fc-1","float1","5+ Projects","AI &amp; FinTech"),("fc-2","float2","PropToken","Founder"),("fc-3","float3","FAST-NUCES","FinTech BS"),("fc-4","float4","Turing","Engineer")]
+    for cls, key, strong, span in floats:
+        p(f'      <div class="float-card {cls}"><img src="{IMG[key]}" alt=""><strong>{strong}</strong><span>{span}</span></div>')
+    p('    </div>')
+    p('  </div>')
+    p('  <div class="wrap card-track-wrap"><div class="card-track" id="cardTrack">')
+    p(build_track_cards())
+    p('  </div></div>')
+    p('</section>')
+
+
+    p('<section id="about" class="reveal"><div class="wrap">')
+    p('<div class="section-eyebrow">About</div><h2 class="section-title">FinTech &amp; AI Builder</h2>')
+    p('<p class="section-desc">I design and ship intelligent financial products—from tokenized assets to LLM copilots—for founders and enterprises.</p>')
+    p('<div class="about-grid">')
+    p(f'  <div class="about-photo"><img src="{IMG["about"]}" alt="Team collaboration"><div class="about-photo-badge"><strong>Sohail Nasir</strong><span>PropToken Founder · Turing Engineer</span></div></div>')
+    p('  <motion>')
+    p('    <p>I am a <span class="highlight">FinTech &amp; AI builder</span> with a BS in Financial Technology from <strong>FAST-NUCES</strong>. I founded <strong>PropToken</strong> to open tokenized real-estate investing with compliance-first UX.</p>')
+    p('    <p>At <strong>Turing</strong>, I deliver production AI and analytics for global clients. I blend product strategy, data science, and full-stack engineering to launch systems that earn trust.</p>')
+    p('    <div class="counters">')
+    p('      <div class="counter-box"><div class="num" data-count="6" data-suffix="+">0</div><div class="lbl">Years building</div></div>')
+    p('      <div class="counter-box"><div class="num" data-count="40" data-suffix="+">0</div><div class="lbl">Features shipped</div></div>')
+    p('      <div class="counter-box"><div class="num" data-count="10">0</div><div class="lbl">Certifications</div></div>')
+    p('      <div class="counter-box"><div class="num" data-count="5">0</div><div class="lbl">Major projects</div></div>')
+    p('    </div>')
+    p(f'    <div class="edu-card reveal"><img src="{IMG["edu"]}" alt="FAST-NUCES campus"><div class="edu-body"><div class="edu-tag">Education</div><h3>BS Financial Technology</h3><p>FAST-NUCES — algorithms, software engineering, and FinTech labs.</p></div></div>')
+    p('  </div>')
+    p('</div></section>')
+
+    p('<section id="services" class="reveal"><div class="wrap">')
+    p('<div class="section-eyebrow">Services</div><h2 class="section-title">What I Build</h2>')
+    p('<p class="section-desc">Six core ways I help teams ship faster with AI, data, and modern finance stacks.</p>')
+    p('<div class="services-grid">')
+    services = [
+        ("svc_ai", "AI &amp; Machine Learning", "Custom models, LLM integrations, and intelligent automation."),
+        ("svc_fin", "FinTech Product Engineering", "Payments, lending, risk engines, and investor dashboards."),
+        ("svc_chain", "Blockchain &amp; Web3", "Tokenization, smart contracts, and on-chain analytics."),
+        ("svc_data", "Data Analytics &amp; BI", "Pipelines, forecasting, and executive dashboards."),
+        ("svc_web", "Full-Stack Development", "React, Node, APIs, and cloud-native delivery."),
+        ("svc_prod", "Product Strategy &amp; UX", "Discovery, prototyping, and conversion-focused design."),
+    ]
+    for key, title, desc in services:
+        p(f'  <div class="service-card reveal"><img src="{IMG[key]}" alt="{title}"><div class="sb"><h3>{title}</h3><p>{desc}</p></div></div>')
+    p('</div></section>')
+
+    return "\n".join(parts)
+
+
+RESUME = "Sohail_Nasir_Resume.pdf"
+LINKEDIN = "https://www.linkedin.com/in/sohail-nasir-241352261/"
+GITHUB = "https://github.com/msnkhp"
+
+JS = """
+<script>
+window.addEventListener('load',function(){setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('hide');},650);});
+window.addEventListener('scroll',function(){var d=document.documentElement,p=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100,sp=document.getElementById('scrollProgress');if(sp)sp.style.width=p+'%';var n=document.getElementById('navbar');if(n)n.classList.toggle('scrolled',window.scrollY>40);});
+document.querySelectorAll('.reveal').forEach(function(el){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target);}});},{threshold:0.12}).observe(el);});
+document.querySelectorAll('[data-count]').forEach(function(el){new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting)return;var t=+e.target.dataset.count,s=e.target.dataset.suffix||'',c=0,st=Math.max(1,Math.ceil(t/50)),id=setInterval(function(){c+=st;if(c>=t){c=t;clearInterval(id);}e.target.textContent=c+s;},25);o.unobserve(e.target);});},{threshold:0.5}).observe(el);});
+var mt=document.getElementById('menuToggle'),mm=document.getElementById('mobileMenu');if(mt&&mm){mt.addEventListener('click',function(){mm.classList.toggle('open');});mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});}
+var f=document.getElementById('contactForm');if(f)f.addEventListener('submit',function(e){e.preventDefault();alert('Thank you! Sohail will reply at msnkhp@gmail.com.');f.reset();});
+</script>
+"""
+
+def sanitize(html):
+    return html.replace("<div ", "<div ").replace("</div>", "</div>").replace("</div>", "</div>")
+
+def main():
+    body = build_body()
+    html = HEAD_HTML + sanitize(body) + JS + "\n</body>\n</html>\n"
+    OUT.write_text(html, encoding="utf-8")
+    print("Wrote", OUT, "lines:", len(html.splitlines()))
+
+if __name__ == "__main__":
+    main()
